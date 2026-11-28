@@ -97,8 +97,21 @@
   background-color: var(--airy-hover);
 }
 
+/* Search row: input + Axtar + Mağaza Aç must wrap on narrow screens,
+   otherwise the Mağaza Aç button overflows off-screen (mobile bug). */
+.search-stores {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-stores input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
 @media (max-width: 768px) {
-  .search-and-add {
+  .stores-filters {
     flex-direction: column;
     gap: 15px;
   }
@@ -107,8 +120,19 @@
     width: 100%;
   }
 
+  /* Full-width rows: input+search on one line, Mağaza Aç below */
+  .search-stores input {
+    flex: 1 1 auto;
+  }
+
+  .search-stores button {
+    flex: 0 0 auto;
+  }
+
   .add-store-btn {
+    flex: 1 1 100%;
     width: 100%;
+    justify-content: center;
   }
 }
 
