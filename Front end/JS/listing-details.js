@@ -1277,7 +1277,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             // Member Since Date
-            const dateVal = isStore ? (ad.store?.createdAt || ad.createdAt) : ad.author?.createdAt;
+            const dateVal = isStore ? (ad.store?.createdAt || ad.createdAt) : (ad.author?.createdAt || ad.createdAt);
             if (sellerSinceText && dateVal) {
                 sellerSinceText.textContent = ` ${formatMemberSinceDate(dateVal)}`;
             }
@@ -1423,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
             if (sellerSinceRow) {
-                if (ad.author?.createdAt) {
+                if (ad.author?.createdAt || ad.createdAt) {
                     sellerSinceRow.classList.remove('hidden');
                     sellerSinceRow.style.display = '';
                 } else {
