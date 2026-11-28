@@ -125,16 +125,66 @@ async function loadStores() {
   }
 }
 
+// ── Store Launchpad Interactive Handlers ──────────────
+function handleOpenStoreClick() {
+  const i18n = window.MobilazI18n;
+  const title = i18n ? i18n.t('stores-open-modal-title') : 'Mağaza Açılışı Tezliklə Aktiv Olacaq';
+  const desc = i18n ? i18n.t('stores-open-modal-desc') : 'Mobilim.az mağazalar platforması hazırda test mərhələsindədir. Tezliklə mağaza qeydiyyatı və xüsusi diler paneli aktivləşdiriləcək.';
+  if (window.toast?.show) {
+    window.toast.show(`✨ ${desc}`, 'info');
+  } else if (typeof openExternalConfirmModal === 'function') {
+    openExternalConfirmModal('#', {
+      customTitle: title,
+      customDesc: desc
+    });
+  } else {
+    alert(`${title}\n\n${desc}`);
+  }
+}
+window.handleOpenStoreClick = handleOpenStoreClick;
+
+function handleStoresNotify(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const input = document.getElementById('notifyInput');
+  const val = input ? input.value.trim() : '';
+  if (!val) return;
+  const msg = 'Təşəkkür edirik! Mağazalar bölməsi açılan kimi sizə bildiriş göndəriləcək.';
+  if (window.toast?.show) {
+    window.toast.show(msg, 'success');
+  } else {
+    alert(msg);
+  }
+  if (input) input.value = '';
+}
+window.handleStoresNotify = handleStoresNotify;
+
 // ── Search & Filter ────────────────────────────────────
 function initStoreSearch() {
-  const searchInput = document.querySelector('.search-stores input');
-  const searchBtn = document.querySelector('.search-stores button[type="submit"]');
+  const searchInput = document.getElementById('storesSearchInput') || document.querySelector('.search-stores input');
+  const searchBtn = document.getElementById('storesSearchBtn') || document.querySelector('.search-stores button');
   const grid = document.getElementById('storesGrid');
 
+  function showComingSoonNotice() {
+    const i18n = window.MobilazI18n;
+    const msg = i18n ? i18n.t('stores-soon-toast') : '🚀 Mağazalar bölməsi çox yaxında rəsmi açılış edəcək. Açılışdan dərhal sonra bütün mağazaları buradan birbaşa axtara biləcəksiniz!';
+    if (window.toast?.show) {
+      window.toast.show(msg, 'info');
+    } else {
+      alert(msg);
+    }
+  }
+
   function filterCards(query) {
-    if (!grid) return;
+    if (!grid || grid.style.display === 'none') {
+      showComingSoonNotice();
+      return;
+    }
     const q = (query || '').toLowerCase().trim();
     const cards = grid.querySelectorAll('.list-store-card');
+    if (!cards.length) {
+      showComingSoonNotice();
+      return;
+    }
     cards.forEach(card => {
       const text = card.textContent.toLowerCase();
       card.style.display = !q || text.includes(q) ? '' : 'none';
@@ -142,7 +192,12 @@ function initStoreSearch() {
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => filterCards(e.target.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        filterCards(searchInput.value);
+      }
+    });
   }
   if (searchBtn) {
     searchBtn.addEventListener('click', (e) => {

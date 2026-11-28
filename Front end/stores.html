@@ -97,13 +97,13 @@
         }
 
         .add-store-btn {
-            background: linear-gradient(135deg, #6a1fa0, #8b5cf6);
+            background: #6a1fa0;
             border: none;
             padding: 14px 28px;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 4px 15px rgba(106, 31, 160, 0.25);
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(106, 31, 160, 0.2);
         }
         
         .add-store-btn a {
@@ -117,8 +117,9 @@
         }
         
         .add-store-btn:hover {
-            transform: translateY(-2.5px) scale(1.03);
-            box-shadow: 0 8px 25px rgba(106, 31, 160, 0.45);
+            background: #551582;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(106, 31, 160, 0.3);
         }
 
         /* Full-width PC Store Lists */
@@ -135,18 +136,16 @@
             overflow: hidden;
             box-shadow: var(--card-shadow);
             border: 1px solid var(--border-color);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            transition: box-shadow 0.2s, border-color 0.2s;
             display: flex;
             flex-direction: row;
             height: auto;
             min-height: 220px;
-            cursor: pointer;
         }
 
         .list-store-card:hover {
-            transform: translateY(-6px) scale(1.008);
-            box-shadow: 0 20px 42px -10px rgba(99, 102, 241, 0.22), 0 0 0 1px rgba(99, 102, 241, 0.35);
-            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--airy-primary);
         }
 
         .list-store-image {
@@ -155,7 +154,6 @@
             background-position: center;
             position: relative;
             border-right: 1px solid var(--border-color);
-            overflow: hidden;
         }
 
         .store-logo-overlay {
@@ -169,12 +167,6 @@
             background: var(--bg-secondary);
             box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             object-fit: cover;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-        }
-
-        .list-store-card:hover .store-logo-overlay {
-            transform: scale(1.1) translateY(-3px) rotate(-2deg);
-            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
         }
 
         .list-store-content {
@@ -391,8 +383,16 @@
                         <li class="About" data-translate="About">
                             <a href="about.html"><i class="fas fa-info-circle"></i> Haqqımızda</a>
                         </li>
-                        <li class="Stores" data-translate="Stores">
-                            <a href="stores.html"><i class="fas fa-store"></i> Mağazalar</a>
+                        <li class="Stores nav-stores-item">
+                            <a href="stores.html" class="nav-stores-link" aria-label="Mağazalar">
+                                <i class="fas fa-store nav-stores-icon"></i>
+                                <span class="nav-stores-title" data-translate="header-stores-title">Mağazalar</span>
+                                <span class="nav-stores-badge">
+                                    <span class="badge-pulse-dot"></span>
+                                    <span class="badge-text" data-translate="header-stores-badge-text">Tezliklə</span>
+                                </span>
+                                <span class="nav-stores-tooltip" data-translate="header-stores-tooltip">🚀 Çox yaxında istifadəyə veriləcək!</span>
+                            </a>
                         </li>
                         <li class="Favorite" data-translate="Favorite">
                             <a href="favorite.html"><i class="fas fa-heart"></i> Seçilmişlər</a>
@@ -423,26 +423,75 @@
 
 
     <div class="stores-container">
-        <div class="stores-header">
-            <div class="stores-header-text">
-                <h1 data-translate="stores-h1">Sevdiyiniz mağazaları kəşf edin</h1>
-                <p data-translate="stores-p">Bütün mobil telefon və texnologiya mağazaları bir yerdə</p>
+        <!-- ── PRO Coming Soon Hero / Launchpad Header ── -->
+        <div class="stores-launch-hero">
+            <div class="stores-status-badge">
+                <span class="status-pulse-dot"></span>
+                <span data-translate="stores-badge-status">ÇOX YAXINDA • HAZIRLANIR</span>
             </div>
+            <h1 class="stores-launch-title" data-translate="stores-launch-title">Mobilim.az Mağazalar Şəbəkəsi Tezliklə Xidmətinizdə!</h1>
+            <p class="stores-launch-sub" data-translate="stores-launch-sub">Respublikanın aparıcı telefon mağazaları və rəsmi distribütorları tezliklə vahid məkanda! Mağazalar bölməsi hazırda son tamamlama mərhələsindədir.</p>
         </div>
 
-        <div class="stores-filters">
+        <!-- ── Search & Early Action Bar ── -->
+        <div class="stores-filters stores-launch-filters">
             <div class="search-stores">
-                <input type="text" data-translate-placeholder="stores-search-placeholder"
-                    placeholder="Mağaza adı, məhsul və ya ünvan axtar...">
-                <button type="submit" data-translate="stores-search-btn"><i class="fas fa-search"></i> Axtar</button>
-                <button class="add-store-btn"><a href="create-shop.html" data-translate="stores-add-btn"><i class="fas fa-store-alt"></i> Mağaza Aç</a></button>
+                <input type="text" id="storesSearchInput" data-translate-placeholder="stores-search-placeholder"
+                    placeholder="Mağazalar şəbəkəsi tezliklə istifadəyə veriləcək...">
+                <button type="button" id="storesSearchBtn" data-translate="stores-search-btn"><i class="fas fa-search"></i> Axtar</button>
+                <button type="button" class="add-store-btn" id="openStoreBtn" onclick="handleOpenStoreClick()">
+                    <i class="fas fa-store-alt"></i>
+                    <span data-translate="stores-add-btn">Mağaza Aç</span>
+                    <span class="btn-soon-tag" data-translate="header-stores-badge-text">Tezliklə</span>
+                </button>
             </div>
         </div>
 
-        <div id="storesGrid" class="stores-grid">
-            <div id="storesLoading" class="loading">Mağazalar yüklənir...</div>
+        <!-- ── PRO Feature Preview Showcase ── -->
+        <div class="stores-upcoming-section">
+            <div class="stores-upcoming-grid">
+                <div class="stores-feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-store"></i></div>
+                    <h3 data-translate="stores-feat-1-title">Rəsmi Brend Səhifəsi</h3>
+                    <p data-translate="stores-feat-1-desc">Təsdiqlənmiş (Verified Store) nişanı, xüsusi brend loqosu, mağaza ünvanı və iş saatları.</p>
+                </div>
+                <div class="stores-feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-boxes"></i></div>
+                    <h3 data-translate="stores-feat-2-title">Toplu Elan İdarəetməsi</h3>
+                    <p data-translate="stores-feat-2-desc">Bütün çeşidlərin vahid sistemdən avtomatlaşdırılmış idarə olunması və diler üstünlükləri.</p>
+                </div>
+                <div class="stores-feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 data-translate="stores-feat-3-title">Prioritet Vitrin</h3>
+                    <p data-translate="stores-feat-3-desc">Axtarış nəticələrində və ana səhifədə mağaza elanlarının ən ön sıralarda nümayişi.</p>
+                </div>
+                <div class="stores-feature-card">
+                    <div class="feature-card-icon"><i class="fas fa-headset"></i></div>
+                    <h3 data-translate="stores-feat-4-title">Birbaşa Müştəri Əlaqəsi</h3>
+                    <p data-translate="stores-feat-4-desc">Canlı çat, WhatsApp və birbaşa zəng inteqrasiyası ilə anında alıcı cəlbi.</p>
+                </div>
+            </div>
+
+            <!-- ── Early Access / Notification Card ── -->
+            <div class="stores-notify-box">
+                <div class="notify-box-content">
+                    <div class="notify-icon-glow"><i class="fas fa-bell"></i></div>
+                    <div class="notify-text">
+                        <h3 data-translate="stores-notify-title">Açılışda İlk Xəbərdar Olun!</h3>
+                        <p data-translate="stores-notify-desc">Mağazalar bölməsi aktivləşən kimi ilk bildirişi siz alın və xüsusi diler imkanlarından yararlanın.</p>
+                    </div>
+                </div>
+                <form class="notify-form" id="storesNotifyForm" onsubmit="handleStoresNotify(event)">
+                    <input type="text" id="notifyInput" data-translate-placeholder="stores-notify-placeholder" placeholder="Email və ya telefon nömrənizi daxil edin..." required>
+                    <button type="submit" class="notify-btn" data-translate="stores-notify-btn"><i class="fas fa-paper-plane"></i> Xəbərdar Ol</button>
+                </form>
+            </div>
         </div>
-        <div id="storesEmpty" style="display:none">Hələ mağaza yoxdur</div>
+
+        <div id="storesGrid" class="stores-grid" style="display:none;">
+            <div id="storesLoading" class="loading" style="display:none;">Mağazalar yüklənir...</div>
+        </div>
+        <div id="storesEmpty" style="display:none"></div>
         <template id="storeCardTemplate">
             <!-- Dynamic store card template: store-detail.html?id=${store._id} -->
             <div class="list-store-card">
