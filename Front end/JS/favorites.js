@@ -267,7 +267,10 @@ document.addEventListener("DOMContentLoaded", () => {
                             ? rawModel
                             : [rawBrand, rawModel].filter(Boolean).join(" ") || "Elan");
                     const price = `${Number(ad.price || 0).toLocaleString("az-AZ")} AZN`;
-                    const date = new Date(ad.createdAt).toLocaleString("az-AZ", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+                    // Manual dd.mm.yyyy, hh:mm — toLocaleString("az-AZ") falls back to ISO on browsers without az-AZ ICU data
+                    const d = new Date(ad.createdAt);
+                    const pad2 = (n) => String(n).padStart(2, "0");
+                    const date = Number.isNaN(d.getTime()) ? "" : `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
                     
                     const sellerType = ad.sellerType === "store" ? "Mağaza" : "Şəxsi";
                     const detailUrl = `elan-detail.html?id=${encodeURIComponent(ad._id)}`;
