@@ -110,6 +110,78 @@ nav ul li:hover {
   color: var(--accent-color) !important;
 }
 
+/* ========================================================
+   PRO Interactive Stores Menu Item ("Siçan gələndə" reaksiyası)
+   ======================================================== */
+nav ul li.Stores {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+nav ul li.Stores a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(99, 102, 241, 0.05);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  cursor: pointer;
+  letter-spacing: -0.2px;
+}
+
+nav ul li.Stores a i {
+  margin-right: 0;
+  font-size: 17px;
+  color: var(--airy-primary, #6366f1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease, color 0.3s ease;
+  display: inline-block;
+}
+
+/* Live green activity pulse dot */
+nav ul li.Stores a::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  opacity: 0.9;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+/* Mouse hover ("siçan gələndə") - Dynamic PRO reaction */
+nav ul li.Stores:hover a,
+nav ul li.Stores a:hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.22));
+  border-color: rgba(99, 102, 241, 0.48);
+  box-shadow: 0 6px 22px -2px rgba(99, 102, 241, 0.32), 0 0 14px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--accent-color, #6366f1) !important;
+  transform: translateY(-2.5px) scale(1.03);
+}
+
+nav ul li.Stores:hover a i,
+nav ul li.Stores a:hover i {
+  transform: translateY(-2px) scale(1.24) rotate(-9deg);
+  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.8));
+  color: #6366f1;
+}
+
+nav ul li.Stores:hover a::after,
+nav ul li.Stores a:hover::after {
+  transform: scale(1.6);
+  box-shadow: 0 0 14px #10b981, 0 0 4px #34d399;
+}
+
 .contact {
   position: relative;
   display: inline-block;
