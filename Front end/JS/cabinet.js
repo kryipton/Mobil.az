@@ -1714,11 +1714,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!value) return '-';
         const date = new Date(value);
         if (Number.isNaN(date.getTime())) return '-';
-        return date.toLocaleDateString(getLocale(), {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric'
-        });
+        const day = String(date.getDate()).padStart(2, '0');
+        const monthNames = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyn', 'İyl', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'];
+        return `${day} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
     }
 
     const DEFAULT_AD_IMAGE = '/assets/images/default-ad.svg';

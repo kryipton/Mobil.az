@@ -18,6 +18,26 @@ document.addEventListener("DOMContentLoaded", async function () {
     const chatBtn = document.getElementById('chatBtn');
     const container = document.querySelector('.magaza-ads-grid');
 
+    function formatJoinDate(isoDate) {
+        if (!isoDate) return '';
+        const d = new Date(isoDate);
+        if (isNaN(d.getTime())) return '';
+        const monthNames = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+        return `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatAdCardDate(isoDate) {
+        if (!isoDate) return '';
+        const d = new Date(isoDate);
+        if (isNaN(d.getTime())) return '';
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+        const hours = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        return `${day}.${month}.${year}, ${hours}:${mins}`;
+    }
+
     // Fetch User Details
     try {
         const res = await fetch(`${API_BASE}/user/${userId}`);
@@ -25,9 +45,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         
         const user = await res.json();
         
-        userNameEl.textContent = user.name + (user.lastName ? ` ${user.lastName}` : '');
-        const joinDate = new Date(user.createdAt).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        userJoinedEl.innerHTML = `<i class="fas fa-calendar-alt"></i> Qeydiyyat: ${joinDate}`;
+        const fullName = [user.name, user.lastName].filter(Boolean).join(' ').trim() || 'Satıcı';
+        userNameEl.textContent = fullName;
+        document.title = `${fullName} — Satıcı Profili | Mobilim.az`;
+
+        const joinDate = formatJoinDate(user.createdAt) || 'Noyabr 2026';
+        userJoinedEl.innerHTML = `
+            <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Üzv olub: ${joinDate}
+        `;
         
         // Hide unused elements for private sellers
         document.getElementById('userDescription').style.display = 'none';
@@ -123,7 +151,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const dateSpan = document.createElement('span');
             dateSpan.className = 'elan-date product-date';
-            dateSpan.textContent = new Date(ad.createdAt).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            dateSpan.textContent = formatAdCardDate(ad.createdAt);
 
             locDiv.appendChild(cityBox);
             locDiv.appendChild(dateSpan);

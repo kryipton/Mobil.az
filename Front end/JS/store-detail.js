@@ -891,7 +891,8 @@ function renderHero() {
     if (elements.storeMetaJoined) {
         const joinedDate = store.createdAt ? new Date(store.createdAt) : null;
         if (joinedDate && !isNaN(joinedDate.getTime())) {
-            elements.storeMetaJoined.textContent = joinedDate.toLocaleDateString(getActiveLocale());
+            const monthNames = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+            elements.storeMetaJoined.textContent = `${monthNames[joinedDate.getMonth()]} ${joinedDate.getFullYear()}`;
             elements.storeMetaJoined.setAttribute("datetime", joinedDate.toISOString());
         } else {
             elements.storeMetaJoined.textContent = "2025";
@@ -1157,7 +1158,13 @@ function renderSidebar() {
     const businessContent = document.getElementById("sidebar-business-content");
     if (businessContent) {
         const legalName = (store.businessDetails && store.businessDetails.legalName) || store.storeName || '-';
-        const regDate = store.createdAt ? new Date(store.createdAt).toLocaleDateString(getActiveLocale()) : '-';
+        const regDate = store.createdAt ? (() => {
+            const d = new Date(store.createdAt);
+            if (isNaN(d.getTime())) return '-';
+            const day = String(d.getDate()).padStart(2, '0');
+            const monthNames = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+            return `${day} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+        })() : '-';
         businessContent.innerHTML = `
             <div class="sidebar-info-row"><strong>VÖEN:</strong> <span>${store.voen || '-'}</span></div>
             <div class="sidebar-info-row"><strong>Hüquqi ad:</strong> <span>${legalName}</span></div>
