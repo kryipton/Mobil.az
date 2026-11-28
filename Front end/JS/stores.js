@@ -130,8 +130,10 @@ function handleOpenStoreClick() {
   const i18n = window.MobilazI18n;
   const title = i18n ? i18n.t('stores-open-modal-title') : 'Mağaza Açılışı Tezliklə Aktiv Olacaq';
   const desc = i18n ? i18n.t('stores-open-modal-desc') : 'Mobilim.az mağazalar platforması hazırda test mərhələsindədir. Tezliklə mağaza qeydiyyatı və xüsusi diler paneli aktivləşdiriləcək.';
+  const msg = `✨ ${desc}`;
+
   if (window.toast?.show) {
-    window.toast.show(`✨ ${desc}`, 'info');
+    window.toast.show(msg, 'info');
   } else if (typeof openExternalConfirmModal === 'function') {
     openExternalConfirmModal('#', {
       customTitle: title,
@@ -139,6 +141,15 @@ function handleOpenStoreClick() {
     });
   } else {
     alert(`${title}\n\n${desc}`);
+  }
+
+  // Guide the user to the one action that DOES work today: the launch
+  // notification form — instead of ending on a dead "not active yet".
+  const notifyInput = document.getElementById('notifyInput');
+  const notifyBox = document.querySelector('.stores-notify-box');
+  if (notifyInput && notifyBox) {
+    notifyBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => notifyInput.focus({ preventScroll: true }), 450);
   }
 }
 window.handleOpenStoreClick = handleOpenStoreClick;
