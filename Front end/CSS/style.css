@@ -110,76 +110,157 @@ nav ul li:hover {
   color: var(--accent-color) !important;
 }
 
-/* ========================================================
-   PRO Interactive Stores Menu Item ("Siçan gələndə" reaksiyası)
-   ======================================================== */
-nav ul li.Stores {
+/* ── PRO Stores Navigation Item (Coming Soon / Tezliklə) ── */
+.nav-stores-item {
   position: relative;
-  display: flex;
+  display: inline-flex !important;
   align-items: center;
 }
 
-nav ul li.Stores a {
+.nav-stores-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-stores-icon {
+  font-size: 15px !important;
+  margin-right: 0 !important;
+  color: #a855f7;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+}
+
+.nav-stores-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+/* Animated "Tezliklə" Badge */
+.nav-stores-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: var(--text-primary) !important;
-  font-weight: 600;
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  background: rgba(99, 102, 241, 0.05);
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  gap: 5px;
+  padding: 2.5px 8.5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(99, 102, 241, 0.18));
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 2px 6px rgba(168, 85, 247, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  cursor: pointer;
-  letter-spacing: -0.2px;
+  overflow: hidden;
 }
 
-nav ul li.Stores a i {
-  margin-right: 0;
-  font-size: 17px;
-  color: var(--airy-primary, #6366f1);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease, color 0.3s ease;
-  display: inline-block;
-}
-
-/* Live green activity pulse dot */
-nav ul li.Stores a::after {
-  content: '';
-  position: absolute;
-  top: 6px;
-  right: 6px;
+/* Pulsing Neon Dot */
+.nav-stores-badge .badge-pulse-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  opacity: 0.9;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  background: #a855f7;
+  box-shadow: 0 0 6px #a855f7, 0 0 10px rgba(168, 85, 247, 0.6);
+  animation: pulseNeonDot 2s infinite ease-in-out;
 }
 
-/* Mouse hover ("siçan gələndə") - Dynamic PRO reaction */
-nav ul li.Stores:hover a,
-nav ul li.Stores a:hover {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.22));
-  border-color: rgba(99, 102, 241, 0.48);
-  box-shadow: 0 6px 22px -2px rgba(99, 102, 241, 0.32), 0 0 14px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  color: var(--accent-color, #6366f1) !important;
-  transform: translateY(-2.5px) scale(1.03);
+@keyframes pulseNeonDot {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+    box-shadow: 0 0 4px #a855f7;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+    box-shadow: 0 0 10px #a855f7, 0 0 14px rgba(168, 85, 247, 0.8);
+  }
 }
 
-nav ul li.Stores:hover a i,
-nav ul li.Stores a:hover i {
-  transform: translateY(-2px) scale(1.24) rotate(-9deg);
-  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.8));
-  color: #6366f1;
+/* Floating Hover Tooltip: "🚀 Çox yaxında xidmətinizdə!" */
+.nav-stores-tooltip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(18, 18, 28, 0.95);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(168, 85, 247, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  z-index: 1000;
 }
 
-nav ul li.Stores:hover a::after,
-nav ul li.Stores a:hover::after {
-  transform: scale(1.6);
-  box-shadow: 0 0 14px #10b981, 0 0 4px #34d399;
+.nav-stores-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent rgba(18, 18, 28, 0.95) transparent;
+}
+
+/* ── PRO HOVER STATE (Siçan gələndə fərqli reaksiya) ── */
+.nav-stores-item:hover .nav-stores-link,
+.nav-stores-link:hover {
+  background: rgba(139, 92, 246, 0.16) !important;
+  border-color: rgba(168, 85, 247, 0.65) !important;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28), 0 0 16px rgba(168, 85, 247, 0.22) !important;
+  transform: translateY(-2px);
+}
+
+.nav-stores-item:hover .nav-stores-icon {
+  transform: scale(1.22) rotate(-8deg);
+  color: #c084fc;
+}
+
+.nav-stores-item:hover .nav-stores-title {
+  color: #c084fc;
+}
+
+/* Shimmer & Glow on Badge during hover */
+.nav-stores-item:hover .nav-stores-badge {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #a855f7, #6366f1, #8b5cf6);
+  background-size: 300% 100%;
+  animation: badgeGradientShimmer 2s infinite linear;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.6), 0 2px 8px rgba(0, 0, 0, 0.2);
+  transform: scale(1.06);
+}
+
+.nav-stores-item:hover .nav-stores-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes badgeGradientShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
 }
 
 .contact {
