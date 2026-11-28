@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
         AZ: {
             Contact: "Əlaqə",
             About: "Haqqımızda",
-            Stores: "Mağazalar (tezliklə)",
+            Stores: "Mağazalar",
             "vip-empty": "Hazırda VIP elan yoxdur.",
             "vip-empty-desc": "Elanınızı VIP edərək ən öndə nümayiş etdirin və alıcıların diqqətini dərhal cəlb edin!",
             "make-ad-vip": "Elanını VIP et",
@@ -757,14 +757,14 @@ document.addEventListener("DOMContentLoaded", function () {
             "det-views-word": "baxış",
             "header-contact": "Əlaqə",
             "header-about": "Haqqımızda",
-            "header-stores-soon": "Mağazalar (tezliklə)",
+            "header-stores-soon": "Mağazalar",
             "header-favorites": "Seçimlər",
             "det-sidebar-review-ph": "Bu satıcı haqqında rəyiniz..."
         },
         ENG: {
             Contact: "Contact",
             About: "About",
-            Stores: "Stores (soon)",
+            Stores: "Stores",
             "vip-empty": "No VIP ads currently.",
             "vip-empty-desc": "Promote your ad to VIP to display it at the top and instantly attract buyers!",
             "make-ad-vip": "Make ad VIP",
@@ -1517,14 +1517,14 @@ document.addEventListener("DOMContentLoaded", function () {
             "det-views-word": "views",
             "header-contact": "Contact",
             "header-about": "About",
-            "header-stores-soon": "Stores (soon)",
+            "header-stores-soon": "Stores",
             "header-favorites": "Favorites",
             "det-sidebar-review-ph": "Your review about this seller..."
         },
         RUS: {
             Contact: "Контакт",
             About: "О нас",
-            Stores: "Магазины (скоро)",
+            Stores: "Магазины",
             "vip-empty": "В настоящее время нет VIP-объявлений",
             "vip-empty-desc": "Сделайте объявление VIP, чтобы показать его первым и мгновенно привлечь покупателей!",
             "make-ad-vip": "Сделать VIP",
@@ -2277,7 +2277,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "det-views-word": "просмотров",
             "header-contact": "Контакт",
             "header-about": "О нас",
-            "header-stores-soon": "Магазины (скоро)",
+            "header-stores-soon": "Магазины",
             "header-favorites": "Избранное",
             "det-sidebar-review-ph": "Ваш отзыв об этом продавце..."
         }
