@@ -860,7 +860,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!isoDate) return '';
             const d = new Date(isoDate);
             if (isNaN(d.getTime())) return '';
-            return d.toLocaleDateString(getDateLocale(), { month: 'long', year: 'numeric' });
+            const lang = (getCurrentLang ? getCurrentLang() : 'AZ').toUpperCase();
+            const monthNames = {
+                AZ: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
+                ENG: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                RUS: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
+            };
+            const months = monthNames[lang] || monthNames.AZ;
+            return `${months[d.getMonth()]} ${d.getFullYear()}`;
         }
 
 
